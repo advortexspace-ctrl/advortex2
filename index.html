@@ -1548,9 +1548,6 @@
             console.log('AdVortex loaded');
             
             // ===== CREATE SPACE BACKGROUND =====
-            createStars();
-            createShootingStars();
-            
             function createStars() {
                 const starsContainer = document.getElementById('stars');
                 if (!starsContainer) return;
@@ -1576,8 +1573,8 @@
                         top: ${y}%;
                         width: ${size}px;
                         height: ${size}px;
-                        --duration: ${duration}s;
-                        --delay: ${delay}s;
+                        animation-duration: ${duration}s;
+                        animation-delay: ${delay}s;
                     `;
                     
                     starsContainer.appendChild(star);
@@ -1604,13 +1601,17 @@
                     shootingStar.style.cssText = `
                         left: ${x}%;
                         top: ${y}%;
-                        --time: ${time}s;
-                        --delay: ${delay}s;
+                        animation-duration: ${time}s;
+                        animation-delay: ${delay}s;
                     `;
                     
                     shootingStarsContainer.appendChild(shootingStar);
                 }
             }
+            
+            // Initialize background
+            createStars();
+            createShootingStars();
             
             // ===== LOADING SCREEN =====
             const loadingScreen = document.getElementById('loadingScreen');
@@ -1627,7 +1628,6 @@
             if (mobileMenuBtn && navMenu) {
                 mobileMenuBtn.addEventListener('click', function() {
                     navMenu.classList.toggle('active');
-                    mobileMenuBtn.classList.toggle('active');
                     
                     // Animate hamburger to X
                     const spans = mobileMenuBtn.querySelectorAll('span');
@@ -1646,7 +1646,6 @@
                 document.addEventListener('click', function(event) {
                     if (!navMenu.contains(event.target) && !mobileMenuBtn.contains(event.target)) {
                         navMenu.classList.remove('active');
-                        mobileMenuBtn.classList.remove('active');
                         
                         const spans = mobileMenuBtn.querySelectorAll('span');
                         spans[0].style.transform = 'none';
@@ -1659,7 +1658,6 @@
                 navMenu.querySelectorAll('a').forEach(link => {
                     link.addEventListener('click', function() {
                         navMenu.classList.remove('active');
-                        mobileMenuBtn.classList.remove('active');
                         
                         const spans = mobileMenuBtn.querySelectorAll('span');
                         spans[0].style.transform = 'none';
@@ -1803,44 +1801,35 @@
                 });
             });
             
-            // ===== CONTACT BUTTON TRACKING =====
-            const contactButtons = document.querySelectorAll('a[href^="tel:"], a[href^="mailto:"], a[href*="t.me"]');
-            contactButtons.forEach(button => {
-                button.addEventListener('click', function() {
-                    console.log('Contact clicked:', this.href);
-                    // Here you can add analytics tracking
-                });
+            // ===== PARALLAX EFFECT =====
+            window.addEventListener('scroll', function() {
+                const scrolled = window.pageYOffset;
+                const stars = document.querySelector('.stars');
+                const nebula1 = document.querySelector('.nebula-1');
+                const nebula2 = document.querySelector('.nebula-2');
+                const nebula3 = document.querySelector('.nebula-3');
+                
+                if (stars) {
+                    stars.style.transform = `translateY(${scrolled * 0.2}px)`;
+                }
+                
+                if (nebula1) {
+                    nebula1.style.transform = `translateY(${scrolled * 0.1}px) translate(50px, -30px) scale(1.1)`;
+                }
+                
+                if (nebula2) {
+                    nebula2.style.transform = `translateY(${scrolled * 0.15}px) translate(-30px, 40px) scale(0.9)`;
+                }
+                
+                if (nebula3) {
+                    nebula3.style.transform = `translateY(${scrolled * 0.08}px)`;
+                }
             });
         });
         
-        // Error handling
+        // Global error handling
         window.addEventListener('error', function(e) {
-            console.error('Error:', e.error);
-        });
-        
-        // Parallax effect for background
-        window.addEventListener('scroll', function() {
-            const scrolled = window.pageYOffset;
-            const stars = document.querySelector('.stars');
-            const nebula1 = document.querySelector('.nebula-1');
-            const nebula2 = document.querySelector('.nebula-2');
-            const nebula3 = document.querySelector('.nebula-3');
-            
-            if (stars) {
-                stars.style.transform = `translateY(${scrolled * 0.2}px)`;
-            }
-            
-            if (nebula1) {
-                nebula1.style.transform = `translateY(${scrolled * 0.1}px)`;
-            }
-            
-            if (nebula2) {
-                nebula2.style.transform = `translateY(${scrolled * 0.15}px)`;
-            }
-            
-            if (nebula3) {
-                nebula3.style.transform = `translateY(${scrolled * 0.08}px)`;
-            }
+            console.error('Error:', e.message);
         });
     </script>
 </body>
